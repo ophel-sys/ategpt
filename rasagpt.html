@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8GPT | ategpt — Interactive Taste Space</title>
+    
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F2E9',
+                            200: '#EBE1D1',
+                            300: '#D8C9B4',
+                        },
+                        espresso: {
+                            DEFAULT: '#231F20',
+                            light: '#4A423E',
+                            muted: '#7A6F69',
+                        },
+                        terracotta: {
+                            DEFAULT: '#C85A32',
+                            light: '#E67E58',
+                            soft: '#F7E7E1',
+                        },
+                        sage: {
+                            DEFAULT: '#4D6B53',
+                            soft: '#E4ECE5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        .editorial-serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        img.hd-photo {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: high-quality;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        /* Subtle paper dot pattern background */
+        .bg-paper-grain {
+            background-color: #FDFBF7;
+            background-image: radial-gradient(#D8C9B4 0.55px, transparent 0.55px);
+            background-size: 20px 20px;
+        }
+
+        /* High-Definition Sculptural 3D Glass Bubble Shells & Capsules */
+        .bubble-3d-shell {
+            position: relative;
+            background:
+                radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.45) 45%, rgba(247, 242, 233, 0.85) 100%),
+                linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 251, 247, 0.90) 58%, rgba(242, 234, 222, 0.96) 100%);
+            backdrop-filter: blur(18px) saturate(1.15);
+            -webkit-backdrop-filter: blur(18px) saturate(1.15);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 22px 46px -14px rgba(35, 31, 32, 0.11),
+                0 8px 18px -6px rgba(200, 90, 50, 0.06),
+                0 1px 3px rgba(35, 31, 32, 0.05),
+                inset 0 2px 2px rgba(255, 255, 255, 1),
+                inset 0 -4px 10px rgba(216, 201, 180, 0.34),
+                inset 0 0 0 1px rgba(235, 225, 209, 0.55);
+            transform: translateZ(0);
+        }
+
+        .bubble-3d-pill {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(130% 100% at 50% -15%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.55) 48%, rgba(243, 235, 223, 0.85) 100%),
+                linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(253, 251, 247, 0.92) 60%, rgba(239, 230, 217, 0.98) 100%);
+            backdrop-filter: blur(14px) saturate(1.15);
+            -webkit-backdrop-filter: blur(14px) saturate(1.15);
+            border: 1px solid rgba(235, 225, 209, 0.95);
+            box-shadow:
+                0 12px 24px -8px rgba(35, 31, 32, 0.10),
+                0 4px 10px -3px rgba(35, 31, 32, 0.05),
+                0 1px 2px rgba(35, 31, 32, 0.04),
+                inset 0 2.5px 2px rgba(255, 255, 255, 1),
+                inset 0 -3.5px 7px rgba(208, 191, 168, 0.42),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+            transform: perspective(700px) translateZ(0);
+            will-change: transform, box-shadow;
+            transition:
+                transform 0.34s cubic-bezier(0.22, 1.35, 0.36, 1),
+                box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s ease,
+                background 0.28s ease;
+        }
+
+        /* Specular glass dome sheen on every 3D bubble */
+        .bubble-3d-pill::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 10%;
+            right: 10%;
+            height: 44%;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.0) 100%);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.34s ease;
+        }
+
+        .bubble-3d-pill:hover {
+            transform: perspective(700px) translateY(-4px) scale(1.028) rotateX(2deg);
+            border-color: rgba(200, 90, 50, 0.55);
+            box-shadow:
+                0 20px 36px -10px rgba(200, 90, 50, 0.20),
+                0 10px 20px -6px rgba(35, 31, 32, 0.09),
+                0 0 0 3px rgba(200, 90, 50, 0.08),
+                inset 0 3px 2.5px rgba(255, 255, 255, 1),
+                inset 0 -4px 8px rgba(200, 90, 50, 0.18);
+        }
+
+        .bubble-3d-pill:hover::before {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        .bubble-3d-pill:active {
+            transform: perspective(700px) translateY(1px) scale(0.965) rotateX(-1deg);
+            box-shadow:
+                0 5px 12px -4px rgba(35, 31, 32, 0.12),
+                inset 0 2px 5px rgba(35, 31, 32, 0.10),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.85);
+            transition-duration: 0.1s;
+        }
+
+        .bubble-3d-active-dark {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(130% 100% at 50% -15%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(0, 0, 0, 0.25) 100%),
+                linear-gradient(155deg, #3A3435 0%, #231F20 60%, #141112 100%) !important;
+            border-color: rgba(255, 255, 255, 0.26) !important;
+            color: #FDFBF7 !important;
+            box-shadow:
+                0 20px 38px -10px rgba(35, 31, 32, 0.42),
+                0 8px 16px -4px rgba(35, 31, 32, 0.24),
+                0 0 0 3px rgba(35, 31, 32, 0.09),
+                inset 0 2.5px 2px rgba(255, 255, 255, 0.32),
+                inset 0 -4px 8px rgba(0, 0, 0, 0.58) !important;
+        }
+
+        .bubble-3d-active-dark::before {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.0) 100%);
+        }
+
+        .bubble-3d-active-terracotta {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(130% 100% at 50% -15%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 48%, rgba(135, 45, 16, 0.25) 100%),
+                linear-gradient(155deg, #E2754D 0%, #C85A32 60%, #A94521 100%) !important;
+            border-color: rgba(255, 255, 255, 0.38) !important;
+            color: #FDFBF7 !important;
+            box-shadow:
+                0 18px 34px -8px rgba(200, 90, 50, 0.44),
+                0 6px 14px -3px rgba(200, 90, 50, 0.26),
+                0 0 0 3px rgba(200, 90, 50, 0.14),
+                inset 0 2.5px 2px rgba(255, 255, 255, 0.48),
+                inset 0 -4px 8px rgba(125, 40, 12, 0.45) !important;
+        }
+
+        .bubble-3d-active-terracotta::before {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.0) 100%);
+        }
+
+        .bubble-3d-card {
+            position: relative;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.99) 0%, rgba(253, 251, 247, 0.95) 100%);
+            border: 1px solid rgba(235, 225, 209, 0.95);
+            box-shadow:
+                0 14px 32px -10px rgba(35, 31, 32, 0.08),
+                0 4px 10px -2px rgba(35, 31, 32, 0.04),
+                inset 0 2px 1.5px rgba(255, 255, 255, 1),
+                inset 0 -3px 7px rgba(216, 201, 180, 0.26);
+            transform: perspective(900px) translateZ(0);
+            will-change: transform, box-shadow;
+            transition: transform 0.38s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .bubble-3d-card:hover {
+            transform: perspective(900px) translateY(-6px) scale(1.01);
+            border-color: rgba(200, 90, 50, 0.45);
+            box-shadow:
+                0 24px 44px -12px rgba(35, 31, 32, 0.14),
+                0 8px 18px -4px rgba(200, 90, 50, 0.11),
+                inset 0 2px 2px rgba(255, 255, 255, 1);
+        }
+
+        .bubble-3d-card:active {
+            transform: perspective(900px) translateY(-1px) scale(0.99);
+            transition-duration: 0.12s;
+        }
+
+        @keyframes bubblePop {
+            0% {
+                opacity: 0;
+                transform: perspective(700px) scale(0.72) translateY(14px) rotateX(-8deg);
+            }
+            65% {
+                opacity: 1;
+                transform: perspective(700px) scale(1.045) translateY(-3px) rotateX(2deg);
+            }
+            85% {
+                transform: perspective(700px) scale(0.99) translateY(1px) rotateX(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(700px) scale(1) translateY(0) rotateX(0deg);
+            }
+        }
+
+        @keyframes modalBubblePop {
+            0% {
+                opacity: 0;
+                transform: perspective(900px) scale(0.84) translateY(22px);
+            }
+            70% {
+                opacity: 1;
+                transform: perspective(900px) scale(1.02) translateY(-3px);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(900px) scale(1) translateY(0);
+            }
+        }
+
+        .animate-bubble-pop {
+            animation: bubblePop 0.46s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+        }
+
+        .animate-modal-pop {
+            animation: modalBubblePop 0.42s cubic-bezier(0.22, 1.3, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8C9B4;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C85A32;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-espresso antialiased selection:bg-terracotta selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-cream-50/85 backdrop-blur-md border-b border-cream-200/80 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <a href="#" class="flex flex-col group flex-shrink-0">
+                <span class="editorial-serif text-2xl sm:text-3xl font-bold tracking-tight text-espresso leading-none group-hover:text-terracotta transition-colors">
+                    8GPT
+                </span>
+                <span class="text-[10px] sm:text-xs font-medium tracking-[0.2em] uppercase text-espresso-muted mt-0.5">
+                    ategpt — Interactive Taste Space
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-espresso-light">
+                <button type="button" onclick="focusGlobalSearch()" class="bubble-3d-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-espresso text-xs font-semibold cursor-pointer">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-terracotta"></i>
+                    <span>Search</span>
+                </button>
+                <a href="#about" class="hover:text-terracotta transition-colors">About Us</a>
+                <a href="#categories" class="hover:text-terracotta transition-colors">Categories</a>
+                <a href="#comments" class="hover:text-terracotta transition-colors">Comments</a>
+                <a href="#contact" class="bubble-3d-active-dark px-5 py-2.5 rounded-full text-cream-50 hover:opacity-95 transition-all">
+                    Contact
+                </a>
+            </nav>
+
+            <!-- Mobile Controls -->
+            <div class="flex items-center gap-2 md:hidden">
+                <button type="button" onclick="focusGlobalSearch()" class="bubble-3d-pill p-2.5 rounded-full text-espresso hover:text-terracotta transition-colors" aria-label="Cari rekomendasi">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </button>
+                <button type="button" id="mobileMenuBtn" class="p-2 rounded-lg text-espresso hover:bg-cream-100 transition-colors" aria-label="Buka menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream-50 border-b border-cream-200 px-6 py-4 space-y-3 text-sm font-medium">
+            <button type="button" onclick="focusGlobalSearch(); document.getElementById('mobileMenu').classList.add('hidden');" class="w-full flex items-center gap-2 py-2 text-left text-terracotta font-semibold">
+                <i data-lucide="search" class="w-4 h-4"></i> Cari Tempat, Menu &amp; Resep
+            </button>
+            <a href="#about" class="block py-2 text-espresso-light hover:text-terracotta">About Us</a>
+            <a href="#categories" class="block py-2 text-espresso-light hover:text-terracotta">Categories</a>
+            <a href="#comments" class="block py-2 text-espresso-light hover:text-terracotta">Comments</a>
+            <a href="#contact" class="block py-2 text-terracotta font-semibold">Contact</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 bg-paper-grain overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <h1 class="editorial-serif text-5xl sm:text-6xl lg:text-[64px] font-semibold text-espresso leading-[1.06] tracking-tight">
+                        Menyembuhkan <br>
+                        <span class="italic text-terracotta font-normal">Suasana Hati</span> Lewat <br>
+                        Sajian ENAK.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-espresso-light max-w-xl leading-relaxed font-normal">
+                        Selamat datang di ruang cerita petualangan kami. <strong class="font-semibold text-espresso">ategpt</strong> hadir sebagai teman terbaik di kala badmood—merangkum resep masakan homey yang mudah dibuat, tempat hangout pilihan, hingga cafe hidden gem penuh kehangatan untuk berbagi cerita.
+                    </p>
+
+                    <div class="pt-3 flex flex-wrap items-center gap-4">
+                        <a href="#categories" class="bubble-3d-active-terracotta inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold hover:opacity-95 transition-all">
+                            <span>Jelajahi Categories</span>
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#comments" class="bubble-3d-pill inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-espresso text-sm font-medium hover:text-terracotta transition-all">
+                            <span>Bagikan Ceritamu</span>
+                            <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Framed Image -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="relative rounded-t-[160px] rounded-b-[32px] overflow-hidden border-4 border-white shadow-[0_24px_50px_-12px_rgba(35,31,32,0.18)] bg-cream-200 aspect-[4/5]">
+                            <img 
+                                src="tempong.jpeg" 
+                                alt="Suasana hangat cafe hidden gem dan sajian comfort food ategpt" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EBE1D1/231F20?text=8GPT+ategpt';"
+                                class="hd-photo w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/55 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 right-6 text-white">
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-cream-100/90">Curated Taste Journal</p>
+                                <p class="editorial-serif italic text-2xl leading-snug mt-0.5">"Sajian sederhana yang memeluk hari yang lelah."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT US SECTION ==================== -->
+    <section id="about" class="py-20 lg:py-24 bg-cream-100 border-y border-cream-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bubble-3d-shell rounded-[32px] p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-terracotta/5 rounded-bl-[100px] pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-terracotta block">
+                            01 &bull; ABOUT US
+                        </span>
+                        <h2 class="editorial-serif text-4xl sm:text-5xl font-semibold text-espresso leading-[1.08]">
+                            Tentang <br>
+                            Ruang <span class="italic text-terracotta font-normal">ategpt</span>
+                        </h2>
+                        <div class="w-10 h-0.5 bg-terracotta rounded-full pt-1"></div>
+                        <p class="text-xs text-espresso-muted pt-1">8GPTasteSpace</p>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="lg:col-span-8 space-y-5">
+                        <h3 class="editorial-serif text-2xl sm:text-3xl font-semibold text-espresso leading-snug">
+                            Selamat datang di ruang cerita petualangan kami!
+                        </h3>
+                        <p class="text-sm sm:text-base text-espresso-light leading-relaxed">
+                            Platform <strong class="text-espresso font-semibold">ategpt</strong> hadir untuk menjadi solusi saat kamu sedang badmood. Badmood karena lapar, sedih, atau kesepian?
+                        </p>
+                        <div class="bg-cream-100/80 border-l-[3px] border-terracotta rounded-r-2xl p-5 sm:p-6 shadow-inner">
+                            <p class="text-sm sm:text-[15px] text-espresso-light leading-relaxed">
+                                Yuk, jelajahi semua rekomendasi terbaik kami—mulai dari resep masakan yang <span class="italic text-terracotta font-medium">easy, calm, and homey</span>, tempat hangout paling asik, cafe hidden gem tersembunyi, hingga beragam kuliner lokal terbaik. Yuk, bagikan juga ceritamu di sini!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE CATEGORIES (2-TIER BUBBLES + SEARCH) ==================== -->
+    <section id="categories" class="py-20 lg:py-28 bg-paper-grain">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                <h2 class="editorial-serif text-4xl sm:text-5xl font-semibold text-espresso">
+                    Explore Our <span class="italic text-terracotta">Taste</span>
+                </h2>
+                <p class="text-sm sm:text-base text-espresso-light">
+                    Pilih kategori hidangan di bawah untuk melihat pilihan tempat, makanan, dan resep andalan—atau cari langsung lewat kolom pencarian!
+                </p>
+            </div>
+
+            <!-- ==================== SEARCH BAR BLOCK ==================== -->
+            <div class="max-w-3xl mx-auto mb-12">
+                <div class="bubble-3d-shell rounded-full p-2 sm:p-2.5 flex items-center gap-2 transition-all focus-within:border-terracotta/50">
+                    <div class="pl-3 sm:pl-4 text-terracotta flex-shrink-0">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="globalSearchInput" 
+                        oninput="handleGlobalSearch(this.value)"
+                        placeholder="Cari tempat, makanan, lokasi, atau resep (misal: Matcha, Blok M, Pasta, Ayam)..." 
+                        aria-label="Cari rekomendasi tempat, makanan, dan resep"
+                        class="w-full min-w-0 bg-transparent text-sm sm:text-base text-espresso placeholder:text-espresso-muted/80 focus:outline-none py-2 px-1"
+                    >
+                    <button 
+                        type="button"
+                        id="clearSearchBtn" 
+                        onclick="clearGlobalSearch()" 
+                        class="hidden flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-cream-100 text-xs font-semibold text-espresso-light hover:bg-terracotta hover:text-white transition-colors cursor-pointer"
+                        title="Hapus pencarian"
+                    >
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+
+                <!-- Quick Search Keyword Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+                    <span class="text-[11px] uppercase tracking-wider text-espresso-muted font-semibold mr-1">Coba Cari:</span>
+                    <button type="button" onclick="triggerQuickSearch('Matcha')" class="bubble-3d-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-espresso-light hover:text-terracotta cursor-pointer">Matcha</button>
+                    <button type="button" onclick="triggerQuickSearch('Blok M')" class="bubble-3d-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-espresso-light hover:text-terracotta cursor-pointer">Blok M</button>
+                    <button type="button" onclick="triggerQuickSearch('Roti')" class="bubble-3d-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-espresso-light hover:text-terracotta cursor-pointer">Roti &amp; Bake</button>
+                    <button type="button" onclick="triggerQuickSearch('Ayam')" class="bubble-3d-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-espresso-light hover:text-terracotta cursor-pointer">Ayam</button>
+                    <button type="button" onclick="triggerQuickSearch('Resep')" class="bubble-3d-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-espresso-light hover:text-terracotta cursor-pointer">Resep Homey</button>
+                </div>
+
+                <!-- Search Active Indicator Banner -->
+                <div id="searchStatusBanner" class="hidden mt-5 bubble-3d-shell rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 text-sm text-espresso">
+                        <span class="w-2.5 h-2.5 rounded-full bg-terracotta animate-pulse"></span>
+                        <span id="searchStatusText">Menampilkan hasil pencarian lintas semua kategori</span>
+                    </div>
+                    <button type="button" onclick="clearGlobalSearch()" class="text-xs font-semibold text-terracotta hover:underline flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>Reset Pencarian</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== 5 MAIN COURSE BUBBLES (TIER 1) ==================== -->
+            <div id="parentBubblesWrapper" class="mb-8">
+                <div class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 max-w-5xl mx-auto">
+                    
+                    <!-- 1. Appetizer -->
+                    <button type="button" onclick="selectParentCategory('appetizer')" id="parent-appetizer" class="parent-bubble bubble-3d-pill group relative flex items-center gap-3 px-6 py-4 rounded-full cursor-pointer">
+                        <span class="w-10 h-10 rounded-full bg-sage-soft text-sage flex items-center justify-center group-hover:scale-110 transition-transform shadow-inner">
+                            <i data-lucide="soup" class="w-4 h-4"></i>
+                        </span>
+                        <div class="text-left">
+                            <span class="editorial-serif text-xl sm:text-2xl font-semibold block leading-none">Appetizer</span>
+                            <span class="text-[11px] opacity-75 mt-1 block">Hidangan Pembuka</span>
+                        </div>
+                        <span class="ml-1 w-6 h-6 rounded-full bg-cream-100/90 text-espresso flex items-center justify-center text-xs transition-transform duration-300" id="plus-appetizer">+</span>
+                    </button>
+
+                    <!-- 2. Main Course -->
+                    <button type="button" onclick="selectParentCategory('maincourse')" id="parent-maincourse" class="parent-bubble bubble-3d-pill group relative flex items-center gap-3 px-6 py-4 rounded-full cursor-pointer">
+                        <span class="w-10 h-10 rounded-full bg-terracotta-soft text-terracotta flex items-center justify-center group-hover:scale-110 transition-transform shadow-inner">
+                            <i data-lucide="utensils" class="w-4 h-4"></i>
+                        </span>
+                        <div class="text-left">
+                            <span class="editorial-serif text-xl sm:text-2xl font-semibold block leading-none">Main Course</span>
+                            <span class="text-[11px] opacity-75 mt-1 block">Hidangan Utama</span>
+                        </div>
+                        <span class="ml-1 w-6 h-6 rounded-full bg-cream-100/90 text-espresso flex items-center justify-center text-xs transition-transform duration-300" id="plus-maincourse">+</span>
+                    </button>
+
+                    <!-- 3. Dessert -->
+                    <button type="button" onclick="selectParentCategory('dessert')" id="parent-dessert" class="parent-bubble bubble-3d-pill group relative flex items-center gap-3 px-6 py-4 rounded-full cursor-pointer">
+                        <span class="w-10 h-10 rounded-full bg-cream-200/80 text-espresso flex items-center justify-center group-hover:scale-110 transition-transform shadow-inner">
+                            <i data-lucide="cake-slice" class="w-4 h-4"></i>
+                        </span>
+                        <div class="text-left">
+                            <span class="editorial-serif text-xl sm:text-2xl font-semibold block leading-none">Dessert</span>
+                            <span class="text-[11px] opacity-75 mt-1 block">Hidangan Penutup</span>
+                        </div>
+                        <span class="ml-1 w-6 h-6 rounded-full bg-cream-100/90 text-espresso flex items-center justify-center text-xs transition-transform duration-300" id="plus-dessert">+</span>
+                    </button>
+
+                    <!-- 4. Snack / Camilan -->
+                    <button type="button" onclick="selectParentCategory('snack')" id="parent-snack" class="parent-bubble bubble-3d-pill group relative flex items-center gap-3 px-6 py-4 rounded-full cursor-pointer">
+                        <span class="w-10 h-10 rounded-full bg-sage-soft text-sage flex items-center justify-center group-hover:scale-110 transition-transform shadow-inner">
+                            <i data-lucide="croissant" class="w-4 h-4"></i>
+                        </span>
+                        <div class="text-left">
+                            <span class="editorial-serif text-xl sm:text-2xl font-semibold block leading-none">Snack / Camilan</span>
+                            <span class="text-[11px] opacity-75 mt-1 block">Teman santai &amp; ngobrol</span>
+                        </div>
+                        <span class="ml-1 w-6 h-6 rounded-full bg-cream-100/90 text-espresso flex items-center justify-center text-xs transition-transform duration-300" id="plus-snack">+</span>
+                    </button>
+
+                    <!-- 5. Minuman -->
+                    <button type="button" onclick="selectParentCategory('minuman')" id="parent-minuman" class="parent-bubble bubble-3d-pill group relative flex items-center gap-3 px-6 py-4 rounded-full cursor-pointer">
+                        <span class="w-10 h-10 rounded-full bg-terracotta-soft text-terracotta flex items-center justify-center group-hover:scale-110 transition-transform shadow-inner">
+                            <i data-lucide="cup-soda" class="w-4 h-4"></i>
+                        </span>
+                        <div class="text-left">
+                            <span class="editorial-serif text-xl sm:text-2xl font-semibold block leading-none">Minuman</span>
+                            <span class="text-[11px] opacity-75 mt-1 block">Kopi, matcha &amp; penyegar</span>
+                        </div>
+                        <span class="ml-1 w-6 h-6 rounded-full bg-cream-100/90 text-espresso flex items-center justify-center text-xs transition-transform duration-300" id="plus-minuman">+</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- ==================== SUB-CATEGORY BUBBLES (TIER 2) ==================== -->
+            <div id="subBubblesWrapper" class="min-h-[76px] flex flex-col items-center justify-center mb-12">
+                <p id="subBubbleHint" class="text-xs uppercase tracking-[0.18em] text-espresso-muted mb-3.5 text-center font-semibold">
+                    — Pilih Jenis Rekomendasi (Klik Salah Satu): —
+                </p>
+                <div id="subBubblesContainer" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4"></div>
+            </div>
+
+            <!-- ==================== CURATED CARDS DISPLAY GRID ==================== -->
+            <div id="curatedContentArea" class="transition-all duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-cream-200 pb-4 mb-8 gap-2">
+                    <div>
+                        <span id="activeSubBadge" class="text-[11px] font-bold uppercase tracking-[0.18em] text-terracotta">Appetizer • Place Recommendations</span>
+                        <h3 id="activeSubTitle" class="editorial-serif text-3xl sm:text-4xl font-semibold text-espresso mt-1">
+                            Tempat &amp; cafe rekomendasi pilihan
+                        </h3>
+                    </div>
+                    <p id="activeSubCount" class="text-xs text-espresso-muted font-medium">Menampilkan 3 kurasi pilihan</p>
+                </div>
+
+                <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE COMMENTS SECTION ==================== -->
+    <section id="comments" class="py-20 lg:py-24 bg-cream-100 border-t border-cream-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left: Share Your Story Form -->
+                <div class="lg:col-span-5 bubble-3d-shell rounded-[28px] p-7 sm:p-8">
+                    <div class="inline-flex items-center gap-2 text-terracotta text-xs font-bold uppercase tracking-[0.16em] mb-2">
+                        <i data-lucide="feather" class="w-3.5 h-3.5"></i>
+                        <span>Ruang Cerita Pengunjung</span>
+                    </div>
+                    <h2 class="editorial-serif text-3xl font-semibold text-espresso leading-tight">
+                        Ceritakan Sajian Penyembuh Harimu
+                    </h2>
+                    <p class="text-xs sm:text-sm text-espresso-light mt-2 leading-relaxed">
+                        Punya rekomendasi kafe nyaman atau makanan andalan saat suasana hati sedang turun? Tulis dan bagikan di dinding cerita kami.
+                    </p>
+
+                    <form id="commentForm" class="mt-6 space-y-4">
+                        <div>
+                            <label for="visitorName" class="block text-xs font-semibold text-espresso mb-1.5">Nama atau Panggilan</label>
+                            <input type="text" id="visitorName" required placeholder="Contoh: Raka / Pencinta Kopi Sore" 
+                                class="w-full px-4 py-2.5 rounded-xl bg-white/85 border border-cream-200 text-sm text-espresso placeholder:text-espresso-muted/60 focus:outline-none focus:border-terracotta transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="visitorTag" class="block text-xs font-semibold text-espresso mb-1.5">Kategori Cerita</label>
+                            <select id="visitorTag" class="w-full px-4 py-2.5 rounded-xl bg-white/85 border border-cream-200 text-sm text-espresso focus:outline-none focus:border-terracotta transition-colors">
+                                <option value="Place Recommendation">Place Recommendation</option>
+                                <option value="Food Recommendation">Food Recommendation</option>
+                                <option value="Signature Recipe">Signature Recipe</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="visitorMessage" class="block text-xs font-semibold text-espresso mb-1.5">Cerita atau Rekomendasimu</label>
+                            <textarea id="visitorMessage" rows="4" required placeholder="Tulis pengalaman tempat favorit atau resep andalanmu di sini..." 
+                                class="w-full px-4 py-2.5 rounded-xl bg-white/85 border border-cream-200 text-sm text-espresso placeholder:text-espresso-muted/60 focus:outline-none focus:border-terracotta transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="bubble-3d-active-terracotta w-full py-3 rounded-full text-sm font-semibold hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Kirim ke Dinding Cerita</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Live Wall of Stories -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="editorial-serif text-2xl sm:text-3xl font-semibold text-espresso">
+                            Catatan dari Teman <span class="italic text-terracotta">ategpt</span>
+                        </h3>
+                        <span id="commentCounter" class="bubble-3d-pill text-xs font-semibold px-3.5 py-1 rounded-full text-espresso-muted">
+                            3 Cerita
+                        </span>
+                    </div>
+
+                    <div id="commentsList" class="space-y-4">
+                        <div class="bubble-3d-card p-6 rounded-2xl">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-terracotta-soft text-terracotta font-bold text-xs flex items-center justify-center">N</div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-espresso">Nadia Prameswari</p>
+                                        <p class="text-[11px] text-espresso-muted">Baru saja • Depok</p>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-sage-soft text-sage">Place Recommendation</span>
+                            </div>
+                            <p class="text-sm text-espresso-light leading-relaxed mt-2">
+                                "Suka banget sama konsep ategpt! Setiap pulang kelas sore dan kepala lagi penuh, mampir ke kafe sudut yang tenang sambil minum cokelat hangat selalu berhasil bikin mood balik lagi."
+                            </p>
+                        </div>
+
+                        <div class="bubble-3d-card p-6 rounded-2xl">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-sage-soft text-sage font-bold text-xs flex items-center justify-center">A</div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-espresso">Alif Ramadhan</p>
+                                        <p class="text-[11px] text-espresso-muted">2 hari lalu • Jakarta</p>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-terracotta-soft text-terracotta">Signature Recipe</span>
+                            </div>
+                            <p class="text-sm text-espresso-light leading-relaxed mt-2">
+                                "Resep sup telur tomat hangatnya beneran gampang dan cepet banget dibuat pas lagi capek nugas malam. Rasanya lembut, gurih, dan langsung bikin perut nyaman."
+                            </p>
+                        </div>
+
+                        <div class="bubble-3d-card p-6 rounded-2xl">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-cream-200 text-espresso font-bold text-xs flex items-center justify-center">S</div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-espresso">Salsabila Putri</p>
+                                        <p class="text-[11px] text-espresso-muted">4 hari lalu • Beji</p>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-cream-100 text-espresso-light">Food Recommendation</span>
+                            </div>
+                            <p class="text-sm text-espresso-light leading-relaxed mt-2">
+                                "Rekomendasi bubur ayam kuah kaldu jahe dan roti panggang kayunya juara! Pas banget buat sarapan pelan-pelan di akhir pekan."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION (SAPA ATEGPT — CONTACT INFO ONLY) ==================== -->
+    <section id="contact" class="py-20 lg:py-24 bg-cream-50 border-t border-cream-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12 space-y-2">
+                <h2 class="editorial-serif text-4xl sm:text-5xl font-semibold text-espresso">
+                    Sapa <span class="italic text-terracotta">ategpt</span>
+                </h2>
+                <p class="text-sm text-espresso-light leading-relaxed">
+                    Punya rekomendasi hidden gem untuk kami liput, ingin berkolaborasi, atau sekadar menyapa? Jangan ragu hubungi kami.
+                </p>
+            </div>
+
+            <!-- Single Centered Contact Information Card -->
+            <div class="bubble-3d-shell rounded-[32px] p-6 sm:p-8 max-w-xl mx-auto">
+                <div class="bg-cream-100/80 border border-cream-200/80 rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div>
+                        <h3 class="editorial-serif text-2xl sm:text-3xl font-semibold text-espresso">
+                            Informasi Kontak
+                        </h3>
+                        <p class="text-xs sm:text-sm text-espresso-light mt-1.5 leading-relaxed">
+                            Kami selalu terbuka untuk rekomendasi kuliner lokal dan ruang cerita baru.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-2 border-t border-cream-200">
+                        <!-- Telepon / WhatsApp -->
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-9 h-9 rounded-full bg-white text-terracotta flex items-center justify-center flex-shrink-0 shadow-sm border border-cream-200">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                            </span>
+                            <div class="pt-0.5">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-espresso-muted">Telepon &amp; WhatsApp</p>
+                                <a href="tel:081212919581" class="text-sm sm:text-base font-semibold text-espresso hover:text-terracotta transition-colors">
+                                    081212919581
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Lokasi -->
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-9 h-9 rounded-full bg-white text-terracotta flex items-center justify-center flex-shrink-0 shadow-sm border border-cream-200">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </span>
+                            <div class="pt-0.5">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-espresso-muted">Lokasi</p>
+                                <p class="text-sm text-espresso font-medium leading-relaxed">
+                                    Jl. Prof. DR. G.A. Siwabessy, Kampus Universitas Indonesia, Depok 16425, Jawa Barat
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-espresso text-cream-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <span class="editorial-serif text-2xl font-bold text-cream-50">8GPT</span>
+                <p class="text-xs text-cream-300 mt-1 tracking-wider uppercase">ategpt — Interactive Taste Space</p>
+            </div>
+            <p class="text-xs text-cream-300/80 text-center sm:text-right">
+                &copy; 2026 8GPT | ategpt. Menyembuhkan suasana hati lewat sajian enak &amp; cerita hangat.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== DETAIL MODAL ==================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-md transition-opacity duration-300">
+        <div class="bubble-3d-shell rounded-[32px] max-w-xl w-full overflow-hidden animate-modal-pop">
+            <div class="relative h-64 bg-cream-200">
+                <img id="modalImg" src="" alt="" class="hd-photo w-full h-full object-cover">
+                <button type="button" onclick="closeDetailModal()" class="bubble-3d-pill absolute top-4 right-4 w-10 h-10 rounded-full text-espresso flex items-center justify-center hover:bg-terracotta hover:text-white transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="modalBadge" class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-espresso/85 text-cream-50 text-xs font-medium backdrop-blur-md border border-white/15 shadow-lg"></span>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 id="modalTitle" class="editorial-serif text-3xl font-semibold text-espresso"></h3>
+                    <span id="modalMeta" class="text-xs font-semibold px-3 py-1 rounded-full bg-terracotta-soft text-terracotta"></span>
+                </div>
+                <p id="modalDesc" class="text-sm text-espresso-light leading-relaxed"></p>
+                <div id="modalExtra" class="pt-3 border-t border-cream-200 text-xs text-espresso-light space-y-2"></div>
+                <div class="pt-2 flex justify-end">
+                    <button type="button" id="copyModalBtn" onclick="copyCurrentModalInfo()" class="bubble-3d-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-espresso hover:text-terracotta cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span id="copyModalLabel">Salin Info</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        const sharedSubCategories = [
+            { id: 'place', label: 'Place Recommendations', icon: 'map-pin', desc: 'Tempat & cafe rekomendasi pilihan' },
+            { id: 'food', label: 'Food Recommendations', icon: 'utensils', desc: 'Menu favorit & sajian wajib coba' },
+            { id: 'recipe', label: 'Signature Recipes', icon: 'chef-hat', desc: 'Resep rumahan mudah & homey' }
+        ];
+
+        const categoryData = {
+            appetizer: {
+                title: 'Appetizer (Hidangan Pembuka)',
+                subCategories: sharedSubCategories,
+                items: {
+                    place: [
+                        {
+                            title: 'Yama Saka Cijantung',
+                            tag: 'Cijantung • Cozy Brunch & Starter',
+                            image: './saka.jpeg',
+                            desc: 'Suasana santai berpadu dengan aneka pilihan sushi roll segar dan gurih yang cocok dinikmati sambil ngobrol lama maupun rehat sejenak..',
+                            extra: '<strong>Menu Pembuka Wajib:</strong> Signature Aburi Roll &bull; <strong>Vibe:</strong> Tenang &bull; <strong>Waktu Terbaik:</strong> 09.00 – 11.30 WIB'
+                        },
+                        {
+                            title: 'Hakuna Matata',
+                            tag: 'Cijantung • Coffee & Bites',
+                            image: './hakuna(1).jpeg',
+                            desc: 'Kafe bernuansa santai dan laid-back yang mengajakmu rehat sejenak dari rutinitas, lengkap dengan sajian hangat untuk menemani obrolan.',
+                            extra: '<strong>Menu Pembuka Wajib:</strong> Herb Garlic Bread &amp; Caesar Salad &bull; <strong>Vibe:</strong> Rindang &amp; Sejuk &bull; <strong>Waktu Terbaik:</strong> 08.00 – 11.00 WIB'
+                        },
+                        {
+                            title: 'Pistoia Kitchenette',
+                            tag: 'Cijantung • Warm Oriental Starter',
+                            image: './pistaioa.jpeg',
+                            desc: 'Ruang makan bernuansa hangat dan homey dengan racikan hidangan yang nyaman di lidah, cocok untuk kumpul santai maupun menikmati waktu sendiri',
+                            extra: '<strong>Menu Pembuka Wajib:</strong> Donut; Dimsum Mentai & Dubbai Chuwi Cookie; <strong>Vibe:</strong> Hangat &amp; Akrab &bull; <strong>Waktu Terbaik:</strong> 16.00 – 19.00 WIB'
+                        }
+                    ],
+                    food: [
+                        {
+                            title: 'Creamy Pumpkin Soup & Sourdough',
+                            tag: 'Warm Starter • Lembut & Gurih',
+                            image: 'https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Sup labu kuning lembut dengan sentuhan pala dan krim hangat, disajikan bersama irisan roti sourdough panggang yang renyah.',
+                            extra: '<strong>Rasa:</strong> Gurih lembut menenangkan &bull; <strong>Cocok Saat:</strong> Cuaca mendung atau sebelum makan siang.'
+                        },
+                        {
+                            title: 'Tomato Basil Bruschetta',
+                            tag: 'Fresh Appetizer • Ringan & Segar',
+                            image: 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Roti baguette panggang renyah dengan topping potongan tomat ceri manis, daun basil segar, bawang putih, dan minyak zaitun.',
+                            extra: '<strong>Rasa:</strong> Segar, asam-manis alami, dan renyah &bull; <strong>Cocok Saat:</strong> Pembuka makan bersama teman.'
+                        },
+                        {
+                            title: 'Gyoza Ayam Panggang Wajan',
+                            tag: 'Savory Bites • Juicy & Hangat',
+                            image: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Pangsit isi ayam cincang dan daun kucai dengan bagian bawah renyah keemasan, dicocol saus kecap asin dan minyak wijen.',
+                            extra: '<strong>Rasa:</strong> Gurih aromatik &bull; <strong>Cocok Saat:</strong> Pembuka selera di sore atau malam hari.'
+                        }
+                    ],
+                    recipe: [
+                        {
+                            title: 'Resep Garlic Butter Bread Panggang Teflon',
+                            tag: '10 Menit • 4 Bahan Utama',
+                            image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Roti pembuka super wangi dan renyah di luar namun lembut di dalam, cukup dipanggang di atas teflon dalam 10 menit.',
+                            extra: '<strong>Bahan:</strong> 4 potong roti tawar tebal/baguette, 2 sdm mentega tawar, 2 siung bawang putih parut, sejumput peterseli kering. <br><strong>Cara:</strong> Campur mentega, bawang putih, dan peterseli. Oleskan ke kedua sisi roti, lalu panggang di teflon api kecil hingga keemasan.'
+                        },
+                        {
+                            title: 'Resep Sup Telur Tomat Hangat 10 Menit',
+                            tag: '10 Menit • Comfort Starter',
+                            image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Sup pembuka bening dengan perpaduan rasa asam segar tomat merah dan serabut telur lembut yang langsung menghangatkan perut.',
+                            extra: '<strong>Bahan:</strong> 2 buah tomat merah potong wedges, 2 butir telur kocok lepas, 500 ml kaldu ayam/air, 1 siung bawang putih geprek, minyak wijen. <br><strong>Cara:</strong> Tumis bawang putih dan tomat hingga layu, tuang kaldu hingga mendidih, masukkan telur perlahan sambil diaduk memutar, beri garam dan minyak wijen.'
+                        }
+                    ]
+                }
+            },
+
+            maincourse: {
+                title: 'Main Course (Hidangan Utama)',
+                subCategories: sharedSubCategories,
+                items: {
+                    place: [
+                        {
+                            title: 'Skypasta',
+                            tag: 'Rawa Belong • Pasta & Comfort Western',
+                            image: './skypasta.jpeg',
+                            desc: 'Tempat makan pasta favorit di kawasan Rawa Belong dengan pilihan saus creamy, aglio olio, dan porsi mengenyangkan yang ramah di kantong.',
+                            extra: '<strong>Menu Wajib:</strong> Creamy Mushroom Pasta &amp; Carbonara &bull; <strong>Lokasi:</strong> Rawa Belong &bull; <strong>Vibe:</strong> Santai &amp; Hangat'
+                        },
+                        {
+                            title: 'Taichan Mas Eco Asin Pedes',
+                            tag: 'Melawai, Blok M • Sate Taichan',
+                            image: './taican mas eco.jpeg',
+                            desc: 'Kuliner malam andalan di Melawai Blok M dengan sate taichan daging juicy, bumbu asin gurih meresap, dan sambal pedas yang bikin nagih.',
+                            extra: '<strong>Menu Wajib:</strong> Sate Taichan Dada/Kulit Asin Pedes &amp; Lontong &bull; <strong>Lokasi:</strong> Melawai, Blok M'
+                        },
+                        {
+                            title: 'Warteg Agung',
+                            tag: 'Blok M • Masakan Rumahan Legendaris',
+                            image: './wartegagung.jpeg',
+                            desc: 'Pilihan makan utama super lengkap di Blok M dengan puluhan lauk rumahan hangat, bersih, dan cita rasa klasik yang selalu bikin kangen.',
+                            extra: '<strong>Menu Wajib:</strong> Ayam Goreng Lengkuas, Orek Tempe Basah &amp; Sayur Asem &bull; <strong>Lokasi:</strong> Blok M'
+                        },
+                        {
+                            title: 'Soto Ceban',
+                            tag: 'Blok M • Kuah Segar & Hemat',
+                            image: './sotoceban.jpeg',
+                            desc: 'Soto hangat berkuah gurih segar di area Blok M yang pas banget disantap saat jam makan siang maupun saat butuh makanan berkuah.',
+                            extra: '<strong>Menu Wajib:</strong> Soto Ayam/Daging Kuah Bening &amp; Perkedel &bull; <strong>Lokasi:</strong> Blok M'
+                        },
+                        {
+                            title: 'Aldente Steak n Pasta',
+                            tag: 'Jakarta Barat • Steak & Pasta',
+                            image: './aldente.jpeg',
+                            desc: 'Restoran steak dan pasta di Jakarta Barat dengan tingkat kematangan pas, saus blackpepper dan mushroom yang kaya rasa.',
+                            extra: '<strong>Menu Wajib:</strong> Tenderloin Steak &amp; Fettuccine Alfredo &bull; <strong>Lokasi:</strong> Jakarta Barat'
+                        },
+                        {
+                            title: 'Cozy Cuts',
+                            tag: 'Panglima Polim • Steakhouse & Grill',
+                            image: './cozycuts.jpeg',
+                            desc: 'Tempat menikmati potongan daging panggang empuk dengan suasana kasual yang nyaman di kawasan Panglima Polim.',
+                            extra: '<strong>Menu Wajib:</strong> Ribeye Steak &amp; Mashed Potato &bull; <strong>Lokasi:</strong> Panglima Polim'
+                        },
+                        {
+                            title: 'Chuck’s Cattle',
+                            tag: 'Bintaro • Juicy Steak & Comfort Dining',
+                            image: './chuckscatle.jpeg',
+                            desc: 'Destinasi steak favorit di Bintaro yang menyajikan daging panggang juicy dengan side dish hangat untuk makan malam spesial.',
+                            extra: '<strong>Menu Wajib:</strong> Sirloin Grill &amp; Buttered Corn &bull; <strong>Lokasi:</strong> Bintaro'
+                        },
+                        {
+                            title: 'Ayam Permata',
+                            tag: 'Meruya • Spesialis Olahan Ayam',
+                            image: './ayampermata.jpeg',
+                            desc: 'Tempat makan ayam andalan di Meruya dengan bumbu ungkep meresap sampai ke tulang serta sambal yang mantap.',
+                            extra: '<strong>Menu Wajib:</strong> Paket Ayam Goreng Bumbu &amp; Tahu Tempe &bull; <strong>Lokasi:</strong> Meruya'
+                        },
+                        {
+                            title: 'Ayam Sambel Melawai',
+                            tag: 'Blok M • Ayam Pedas Gurih',
+                            image: './ayamsambalmelawai.jpeg',
+                            desc: 'Hidangan utama penuh semangat di Blok M dengan ayam goreng renyah di luar, lembut di dalam, berpadu sambal khas Melawai.',
+                            extra: '<strong>Menu Wajib:</strong> Ayam Goreng Sambel Melawai + Kol Goreng &bull; <strong>Lokasi:</strong> Blok M'
+                        },
+                        {
+                            title: 'Ayam Gurih Tjendana',
+                            tag: 'Cempaka Putih • Ayam Gurih Nusantara',
+                            image: './ayamgurih.jpeg',
+                            desc: 'Sajian ayam gurih berbumbu rempah Nusantara di Cempaka Putih yang selalu jadi pilihan aman untuk makan siang maupun malam.',
+                            extra: '<strong>Menu Wajib:</strong> Ayam Gurih Kremes &amp; Nasi Uduk Hangat &bull; <strong>Lokasi:</strong> Cempaka Putih'
+                        }
+                    ],
+                    food: [
+                        {
+                            title: 'Creamy Truffle Mushroom Pasta',
+                            tag: 'Comfort Main • Kaya Rasa & Lembut',
+                            image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Pasta al dente yang dibalut saus krim jamur gurih dengan aroma minyak truffle yang menenangkan.',
+                            extra: '<strong>Rasa:</strong> Creamy, gurih, dan mengenyangkan &bull; <strong>Cocok Saat:</strong> Makan siang atau makan malam santai.'
+                        },
+                        {
+                            title: 'Nasi Ayam Sambal Bawang & Lalapan',
+                            tag: 'Local Favorite • Pedas Gurih Mantap',
+                            image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Perpaduan nasi putih pulen, ayam goreng bumbu rempah yang renyah, dan sambal bawang ulek segar.',
+                            extra: '<strong>Rasa:</strong> Gurih renyah dengan pedas segar &bull; <strong>Cocok Saat:</strong> Butuh makan berat penghilang penat.'
+                        },
+                        {
+                            title: 'Juicy Herb Butter Steak & Potato',
+                            tag: 'Hearty Plate • Empuk & Aromatik',
+                            image: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Daging sapi panggang empuk dengan lelehan mentega herbal, disajikan bersama kentang tumbuk lembut.',
+                            extra: '<strong>Rasa:</strong> Smoky, gurih mentega, dan lembut &bull; <strong>Cocok Saat:</strong> Self-reward setelah pekan yang sibuk.'
+                        }
+                    ],
+                    recipe: [
+                        {
+                            title: 'Resep Creamy Garlic Pasta Satu Wajan',
+                            tag: '20 Menit • Praktis & Creamy',
+                            image: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Hidangan utama ala kafe yang dimasak praktis tanpa banyak cucian piring, lembut dan kaya rasa.',
+                            extra: '<strong>Bahan:</strong> 150 gr spaghetti/fettuccine, 3 siung bawang putih cincang, 200 ml susu full cream, 40 gr keju parut, lada hitam, mentega. <br><strong>Cara:</strong> Rebus pasta hingga al dente. Tumis bawang putih dengan mentega, tuang susu dan keju hingga mengental, masukkan pasta dan aduk rata.'
+                        },
+                        {
+                            title: 'Resep Ayam Mentega Bawang Putih Homey',
+                            tag: '25 Menit • Lauk Favorit Keluarga',
+                            image: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Potongan ayam goreng gurih yang dibalut saus mentega kecap manis dan bawang putih harum.',
+                            extra: '<strong>Bahan:</strong> 300 gr paha ayam fillet potong dadu, 2 sdm mentega, 3 siung bawang putih, 2 sdm kecap manis, 1 sdm saus tiram, perasan jeruk limau. <br><strong>Cara:</strong> Goreng ayam hingga matang keemasan. Lelehkan mentega, tumis bawang putih hingga harum, masukkan saus dan ayam, aduk cepat lalu beri jeruk limau.'
+                        }
+                    ]
+                }
+            },
+
+            dessert: {
+                title: 'Dessert (Hidangan Penutup)',
+                subCategories: sharedSubCategories,
+                items: {
+                    place: [
+                        {
+                            title: 'Maru',
+                            tag: 'Blok M • Japanese Dessert & Sweet Treats',
+                            image: './maru.jpeg',
+                            desc: 'Spot dessert manis di Blok M dengan tampilan estetik dan rasa lembut yang pas sebagai penutup setelah jelajah kuliner.',
+                            extra: '<strong>Menu Wajib:</strong> Signature Milk Pudding &amp; Soft Cake &bull; <strong>Lokasi:</strong> Blok M &bull; <strong>Vibe:</strong> Estetik &amp; Hangat'
+                        },
+                        {
+                            title: 'Mil Toast House',
+                            tag: 'Gandaria City • Korean Steamed Brioche',
+                            image: './mil toast.jpeg',
+                            desc: 'Kafe roti kukus ala Korea di Gandaria City yang terkenal dengan tekstur brioche super lembut, hangat, dan aroma susu yang menenangkan.',
+                            extra: '<strong>Menu Wajib:</strong> Steamed Brioche Bun &amp; Marron Milk &bull; <strong>Lokasi:</strong> Gandaria City'
+                        },
+                        {
+                            title: 'Roti Dingin',
+                            tag: 'Tebet • Sweet Cold Bread & Cream',
+                            image: './roti dingin.jpeg',
+                            desc: 'Hidden gem dessert di Tebet dengan sajian roti lembut berpadu isian krim dingin yang manisnya pas dan tidak bikin enek.',
+                            extra: '<strong>Menu Wajib:</strong> Roti Dingin Vanilla Cream &amp; Choco &bull; <strong>Lokasi:</strong> Tebet'
+                        },
+                        {
+                            title: 'Kedai Roti Ibu Saya',
+                            tag: 'Depok • Roti Lembut Nostalgia',
+                            image: './kedai roti ibu saya.jpeg',
+                            desc: 'Kedai roti hangat di Depok dengan suasana rumahan yang menyajikan roti panggang dan roti klasik penuh rasa nostalgia.',
+                            extra: '<strong>Menu Wajib:</strong> Roti Panggang Srikaya &amp; Cokelat Klasik &bull; <strong>Lokasi:</strong> Depok'
+                        },
+                        {
+                            title: 'Pasion Cafe',
+                            tag: 'PIK • Artisanal Pastry & Dessert',
+                            image: './pashion.jpeg',
+                            desc: 'Kafe manis di kawasan PIK dengan pilihan cake, pastry cantik, dan suasana nyaman untuk bersantai di sore hari.',
+                            extra: '<strong>Menu Wajib:</strong> Artisanal Tart &amp; Signature Latte &bull; <strong>Lokasi:</strong> Pantai Indah Kapuk (PIK)'
+                        },
+                        {
+                            title: 'Mr. Milk Room',
+                            tag: 'Kebayoran Baru • Milk Dessert & Sweet Bar',
+                            image: './mr milk room.jpeg',
+                            desc: 'Ruang pencinta olahan susu dan dessert lembut di Kebayoran Baru dengan nuansa cozy yang bikin betah berlama-lama.',
+                            extra: '<strong>Menu Wajib:</strong> Silky Milk Pudding &amp; Fresh Milk Dessert &bull; <strong>Lokasi:</strong> Kebayoran Baru'
+                        },
+                        {
+                            title: 'Dou Bakehaus',
+                            tag: 'Kemang • Viennoiserie & Artisan Bakery',
+                            image: './dou bakehous.jpeg',
+                            desc: 'Bakehouse pilihan di Kemang dengan pastry berlapis renyah, aroma mentega wangi, dan sudut duduk estetik.',
+                            extra: '<strong>Menu Wajib:</strong> Pain au Chocolat &amp; Almond Croissant &bull; <strong>Lokasi:</strong> Kemang'
+                        },
+                        {
+                            title: 'Dessert by Dare',
+                            tag: 'Tebet • Decadent Cakes & Sweet Treats',
+                            image: './dessert by dare.jpeg',
+                            desc: 'Surga pencinta kue cokelat dan dessert lembut di Tebet yang siap memperbaiki mood seketika lewat setiap suapannya.',
+                            extra: '<strong>Menu Wajib:</strong> Fudgy Chocolate Cake &amp; Dessert Box &bull; <strong>Lokasi:</strong> Tebet'
+                        },
+                        {
+                            title: 'Gotham Treats',
+                            tag: 'Gandaria • Cookies & Gooey Desserts',
+                            image: './gotham treats.jpeg',
+                            desc: 'Tempat berburu soft-baked cookies tebal dan dessert manis di Gandaria dengan tekstur gooey di bagian tengah.',
+                            extra: '<strong>Menu Wajib:</strong> Classic Chocochip Gooey Cookie &bull; <strong>Lokasi:</strong> Gandaria'
+                        },
+                        {
+                            title: 'Monsora Dessert',
+                            tag: 'Blok M • Aesthetic Sweet & Shaved Ice',
+                            image: './monsora.jpeg',
+                            desc: 'Destinasi dessert manis di Blok M dengan sajian lembut nan menyegarkan yang cantik difoto sekaligus memanjakan lidah.',
+                            extra: '<strong>Menu Wajib:</strong> Signature Creamy Dessert Bowl &bull; <strong>Lokasi:</strong> Blok M'
+                        }
+                    ],
+                    food: [
+                        {
+                            title: 'Steamed Milk Brioche & Honey Butter',
+                            tag: 'Warm Dessert • Empuk Seperti Awan',
+                            image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Roti brioche kukus hangat dengan serat super lembut yang disantap bersama mentega madu manis gurih.',
+                            extra: '<strong>Rasa:</strong> Susu lembut, manis madu halus &bull; <strong>Cocok Saat:</strong> Santai sore ditemani teh hangat.'
+                        },
+                        {
+                            title: 'Soft-Baked Gooey Chocolate Cookies',
+                            tag: 'Sweet Mood Booster • Lumer di Tengah',
+                            image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Kukis panggang tebal dengan pinggiran renyah dan lelehan cokelat pekat di bagian dalamnya.',
+                            extra: '<strong>Rasa:</strong> Cokelat kaya rasa dengan sedikit sea salt &bull; <strong>Cocok Saat:</strong> Butuh manis instan saat badmood.'
+                        },
+                        {
+                            title: 'Silky Vanilla Milk Pudding',
+                            tag: 'Cold Dessert • Ringan & Lembut',
+                            image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Puding susu sutra dingin dengan aroma vanilla asli dan siraman saus karamel tipis.',
+                            extra: '<strong>Rasa:</strong> Dingin, creamy ringan, tidak terlalu manis &bull; <strong>Cocok Saat:</strong> Penutup makan siang.'
+                        }
+                    ],
+                    recipe: [
+                        {
+                            title: 'Resep Puding Susu Vanilla Karamel Lembut',
+                            tag: '15 Menit • Tanpa Oven',
+                            image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Dessert dingin super lembut dengan tekstur meleleh di mulut, cocok disimpan di kulkas untuk penutup makan.',
+                            extra: '<strong>Bahan:</strong> 500 ml susu cair full cream, 1 sdt bubuk agar-agar plain, 3 sdm gula pasir, 1/2 sdt pasta vanilla. <br><strong>Cara:</strong> Masak semua bahan dengan api kecil sambil diaduk hingga mendidih perlahan. Tuang ke cetakan kecil dan dinginkan di kulkas 2 jam.'
+                        },
+                        {
+                            title: 'Resep Roti Panggang Kayu Manis & Madu',
+                            tag: '10 Menit • Hangat & Aromatik',
+                            image: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Dessert rumahan cepat saji dengan aroma kayu manis yang menenangkan pikiran.',
+                            extra: '<strong>Bahan:</strong> 2 lembar roti brioche/tawar tebal, 1 sdm mentega, 1/2 sdt bubuk kayu manis, 1 sdm madu. <br><strong>Cara:</strong> Oles roti dengan mentega dan taburi kayu manis, panggang hingga kecokelatan, lalu siram madu di atasnya saat masih hangat.'
+                        }
+                    ]
+                }
+            },
+
+            snack: {
+                title: 'Snack / Camilan',
+                subCategories: sharedSubCategories,
+                items: {
+                    place: [
+                        {
+                            title: 'Ziah Tacosushi',
+                            tag: 'Blok M • Crispy Nori Taco & Sushi Bites',
+                            image: './ziah.jpeg',
+                            desc: 'Camilan unik di Blok M yang memadukan nori renyah berbentuk taco dengan isian nasi sushi dan topping melimpah.',
+                            extra: '<strong>Menu Wajib:</strong> Salmon Mentai Tacosushi &amp; Crispy Tuna &bull; <strong>Lokasi:</strong> Blok M'
+                        },
+                        {
+                            title: 'Chipis',
+                            tag: 'Citra 8 • Savory Crispy Snacks',
+                            image: './chipscitra8.jpeg',
+                            desc: 'Spot camilan renyah favorit di Citra 8 dengan beragam bumbu tabur gurih yang pas untuk teman ngobrol sore.',
+                            extra: '<strong>Menu Wajib:</strong> Crispy Fries &amp; Signature Seasoned Bites &bull; <strong>Lokasi:</strong> Citra 8'
+                        },
+                        {
+                            title: 'Dore Donat n Pizza',
+                            tag: 'Rawa Belong • Donat Empuk & Pizza Slices',
+                            image: './doredonat.jpeg',
+                            desc: 'Tempat jajan santai di Rawa Belong yang menyediakan pilihan donat empuk manis maupun potongan pizza hangat gurih.',
+                            extra: '<strong>Menu Wajib:</strong> Donat Gula Klasik &amp; Cheese Pizza Slice &bull; <strong>Lokasi:</strong> Rawa Belong'
+                        },
+                        {
+                            title: 'Munch Club',
+                            tag: 'Semanggi • Street Snack & Hangout Bites',
+                            image: './munchclub.jpeg',
+                            desc: 'Tempat ngemil seru di kawasan Semanggi dengan porsi pas untuk berbagi bareng teman sepulang kuliah atau kerja.',
+                            extra: '<strong>Menu Wajib:</strong> Loaded Fries &amp; Chicken Popcorn &bull; <strong>Lokasi:</strong> Semanggi'
+                        },
+                        {
+                            title: 'Barapi',
+                            tag: 'Meruya • Grilled & Smoky Street Bites',
+                            image: './barapi.jpeg',
+                            desc: 'Camilan panggang dengan aroma smoky khas di Meruya yang nikmat disantap selagi hangat di sore hingga malam hari.',
+                            extra: '<strong>Menu Wajib:</strong> Smoky Grilled Bites &amp; Signature Sauce &bull; <strong>Lokasi:</strong> Meruya'
+                        },
+                        {
+                            title: 'Chikuro',
+                            tag: 'Crispy Chicken Roll Snack',
+                            image: './chikuro.jpg',
+                            desc: 'Camilan ayam gulung renyah dengan isian keju atau bumbu gurih yang praktis dimakan sambil jalan santai.',
+                            extra: '<strong>Menu Wajib:</strong> Chikuro Cheese &amp; Seaweed Seasoning &bull; <strong>Cocok Untuk:</strong> Ngemil sore'
+                        },
+                        {
+                            title: 'Red Dog',
+                            tag: 'Korean Corn Dog & Mozzarella',
+                            image: './redog.jpg',
+                            desc: 'Camilan corn dog ala Korea dengan balutan renyah dan tarikan keju mozzarella mulur yang mengenyangkan.',
+                            extra: '<strong>Menu Wajib:</strong> Full Mozzarella Corn Dog &amp; Potato Choco/Savory &bull; <strong>Cocok Untuk:</strong> Camilan sore'
+                        }
+                    ],
+                    food: [
+                        {
+                            title: 'Crispy Nori Tacosushi Mentai',
+                            tag: 'Savory Snack • Renyah & Creamy',
+                            image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Kulit nori goreng tepung yang renyah diisi nasi hangat, potongan salmon/crabstick, dan saus mentai bakar.',
+                            extra: '<strong>Rasa:</strong> Gurih renyah berpadu creamy smoky &bull; <strong>Cocok Saat:</strong> Ngemil sore bareng teman.'
+                        },
+                        {
+                            title: 'Mozzarella Potato Corn Dog',
+                            tag: 'Street Snack • Mulur & Hangat',
+                            image: 'https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Keju mozzarella padat berbalut potongan kentang dadu yang digoreng keemasan.',
+                            extra: '<strong>Rasa:</strong> Gurih keju dan renyah kentang &bull; <strong>Cocok Saat:</strong> Jajan sore hari.'
+                        },
+                        {
+                            title: 'Donat Kampung Gula Halus',
+                            tag: 'Classic Snack • Empuk & Nostalgia',
+                            image: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Donat kentang empuk dengan taburan gula halus dingin yang sederhana namun selalu bikin senang.',
+                            extra: '<strong>Rasa:</strong> Manis ringan dan empuk &bull; <strong>Cocok Saat:</strong> Teman minum kopi atau susu dingin.'
+                        }
+                    ],
+                    recipe: [
+                        {
+                            title: 'Resep Tahu Crispy Cabai Garam Rumahan',
+                            tag: '15 Menit • Renyah & Gurih',
+                            image: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Camilan favorit saat nonton atau nugas malam dengan tekstur luar renyah dan aroma bawang putih goreng.',
+                            extra: '<strong>Bahan:</strong> 1 kotak tahu putih potong dadu, 4 sdm tepung maizena, 3 siung bawang putih cincang, 2 cabai rawit iris, daun bawang, garam &amp; lada. <br><strong>Cara:</strong> Balur tahu dengan maizena berbumbu, goreng hingga garing. Tumis sebentar bawang putih, cabai, dan daun bawang lalu aduk bersama tahu.'
+                        },
+                        {
+                            title: 'Resep Pisang Goreng Madu Karamel',
+                            tag: '15 Menit • Manis Hangat',
+                            image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Camilan sore klasik dengan pinggiran karamel madu yang renyah dan legit.',
+                            extra: '<strong>Bahan:</strong> 4 buah pisang kepok matang, 4 sdm tepung terigu, 1 sdm tepung beras, 1.5 sdm madu, sedikit air dan garam. <br><strong>Cara:</strong> Potong pisang kipas/serong, celup ke adonan tepung campur madu, lalu goreng hingga kecokelatan.'
+                        }
+                    ]
+                }
+            },
+
+            minuman: {
+                title: 'Minuman',
+                subCategories: sharedSubCategories,
+                items: {
+                    place: [
+                        {
+                            title: 'Matcha Masen',
+                            tag: 'Matcha Bar • Calm & Artisanal Whisk',
+                            image: './masen.jpeg',
+                            desc: 'Ruang tenang bagi pencinta matcha otentik dengan aroma teh hijau pekat yang menenangkan pikiran dan meredakan lelah.',
+                            extra: '<strong>Menu Wajib:</strong> Ceremonial Matcha Latte &amp; Cold Whisk Matcha &bull; <strong>Vibe:</strong> Tenang &amp; Estetik'
+                        },
+                        {
+                            title: 'De Sana Coffee',
+                            tag: 'Cozy Cafe • Warm & Slow Coffee',
+                            image: './desana.jpeg',
+                            desc: 'Kafe nyaman dengan pencahayaan hangat dan racikan kopi susu seimbang, pas untuk duduk santai atau berbagi cerita.',
+                            extra: '<strong>Menu Wajib:</strong> Es Kopi Susu De Sana &amp; Manual Brew &bull; <strong>Vibe:</strong> Hangat &amp; Akrab'
+                        },
+                        {
+                            title: 'Smooth',
+                            tag: 'Grand Indonesia • Creamy Drinks & Refreshers',
+                            image: './smooth.jpe',
+                            desc: 'Pilihan minuman lembut dan menyegarkan di Grand Indonesia yang pas untuk melepas dahaga di sela aktivitas belanja atau jalan santai.',
+                            extra: '<strong>Menu Wajib:</strong> Signature Smooth Milk &amp; Fruit Smoothie &bull; <strong>Lokasi:</strong> Grand Indonesia'
+                        },
+                        {
+                            title: 'Madame Kwok Hongkong Flavors',
+                            tag: 'PIK • Classic Hongkong Milk Tea',
+                            image: './madame.jpe',
+                            desc: 'Menghadirkan racikan teh susu khas Hongkong yang pekat, harum, dan silky di kawasan Pantai Indah Kapuk.',
+                            extra: '<strong>Menu Wajib:</strong> Classic Hongkong Silk Stocking Milk Tea &bull; <strong>Lokasi:</strong> PIK'
+                        },
+                        {
+                            title: 'Matchae',
+                            tag: 'Senopati • Modern Matcha Studio',
+                            image: './matchae.jpe',
+                            desc: 'Spot khusus matcha di Senopati dengan pilihan tingkat kepekatan teh hijau yang bersih, umami, dan menyegarkan.',
+                            extra: '<strong>Menu Wajib:</strong> Oat Matcha Latte &amp; Hojicha Roast &bull; <strong>Lokasi:</strong> Senopati'
+                        },
+                        {
+                            title: 'Mewcha Matcha House',
+                            tag: 'Srengseng • Cozy Matcha Corner',
+                            image: 'mewcha.jpe',
+                            desc: 'Rumah matcha nyaman di Srengseng dengan beragam kreasi minuman teh hijau dingin yang lembut dan ramah dinikmati kapan saja.',
+                            extra: '<strong>Menu Wajib:</strong> Creamy Matcha Cloud &amp; Iced Uji Matcha &bull; <strong>Lokasi:</strong> Srengseng'
+                        },
+                        {
+                            title: 'M Stand',
+                            tag: 'PIK • Minimalist Specialty Coffee',
+                            image: 'mstand.jpe',
+                            desc: 'Kafe bergaya minimalis modern di PIK dengan racikan kopi kreatif dan suasana bersih yang nyaman untuk rehat sejenak.',
+                            extra: '<strong>Menu Wajib:</strong> Oat Latte &amp; Signature Specialty Coffee &bull; <strong>Lokasi:</strong> PIK'
+                        },
+                        {
+                            title: 'Mad Milk Japanese',
+                            tag: 'Grand Indonesia • Japanese Fresh Milk Drinks',
+                            image: './madmilk.jpe',
+                            desc: 'Minuman berbasis susu segar ala Jepang di Grand Indonesia dengan tekstur creamy lembut dan rasa manis yang seimbang.',
+                            extra: '<strong>Menu Wajib:</strong> Hokkaido Fresh Milk &amp; Matcha Milk &bull; <strong>Lokasi:</strong> Grand Indonesia'
+                        },
+                        {
+                            title: 'Kurasu',
+                            tag: 'Blok M • Kyoto Specialty Coffee & Matcha',
+                            image: './kurasu.jpe',
+                            desc: 'Kedai kopi spesialti asal Kyoto di Blok M yang terkenal dengan manual brew presisi dan matcha latte berkualitas tinggi.',
+                            extra: '<strong>Menu Wajib:</strong> Matcha Espresso &amp; Hand Drip Coffee &bull; <strong>Lokasi:</strong> Blok M'
+                        },
+                        {
+                            title: 'Tiembi',
+                            tag: 'Meruya • Hangout & Chill Beverages',
+                            image: './tiembi.jpe',
+                            desc: 'Tempat minum dan santai di Meruya dengan pilihan kopi, teh, dan minuman segar yang pas untuk menemani waktu istirahat.',
+                            extra: '<strong>Menu Wajib:</strong> Signature Creamy Coffee &amp; Peach Tea &bull; <strong>Lokasi:</strong> Meruya'
+                        }
+                    ],
+                    food: [
+                        {
+                            title: 'Cold Whisk Ceremonial Matcha Latte',
+                            tag: 'Calming Drink • Umami & Lembut',
+                            image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Bubuk matcha pilihan yang dikocok dengan chasen hingga berbusa halus, lalu dituang di atas susu dingin segar.',
+                            extra: '<strong>Rasa:</strong> Earthy lembut, creamy, tanpa rasa pahit berlebih &bull; <strong>Cocok Saat:</strong> Butuh ketenangan fokus.'
+                        },
+                        {
+                            title: 'Hongkong Silk Milk Tea',
+                            tag: 'Classic Tea • Pekat & Harum',
+                            image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Seduhan teh hitam pekat yang dipadukan dengan susu evaporasi sehingga menghasilkan tekstur sehalus sutra.',
+                            extra: '<strong>Rasa:</strong> Aroma teh kuat dengan akhir rasa creamy &bull; <strong>Cocok Saat:</strong> Teman camilan sore.'
+                        },
+                        {
+                            title: 'Iced Hokkaido Fresh Milk & Honey',
+                            tag: 'Pure & Refreshing • Dingin Menenangkan',
+                            image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Susu putih dingin segar yang lembut di tenggorokan, cocok memulihkan energi setelah beraktivitas seharian.',
+                            extra: '<strong>Rasa:</strong> Segar, ringan, dan alami &bull; <strong>Cocok Saat:</strong> Lelah setelah kuliah atau kerja.'
+                        }
+                    ],
+                    recipe: [
+                        {
+                            title: 'Resep Iced Oat Matcha Latte Ala Kafe',
+                            tag: '5 Menit • 3 Bahan Utama',
+                            image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Racikan matcha latte lembut di rumah tanpa perlu alat mahal, menghasilkan lapisan hijau cantik di atas susu dingin.',
+                            extra: '<strong>Bahan:</strong> 2 sdt bubuk matcha murni, 30 ml air hangat (70°C), 150 ml susu oat/susu putih dingin, 1 sdt madu/simple syrup, es batu. <br><strong>Cara:</strong> Larutkan bubuk matcha dengan air hangat hingga tidak menggumpal. Tuang es batu dan susu dingin ke gelas, beri madu, lalu tuang larutan matcha perlahan di atasnya.'
+                        },
+                        {
+                            title: 'Resep Es Susu Madu Kayu Manis Dingin',
+                            tag: '3 Menit • Penyegar & Penenang',
+                            image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=1200&q=90',
+                            desc: 'Minuman susu putih dingin dengan sentuhan madu alami dan sedikit bubuk kayu manis untuk meredakan rasa penat.',
+                            extra: '<strong>Bahan:</strong> 200 ml susu putih dingin, 1 sdm madu murni, sejumput bubuk kayu manis, es batu secukupnya. <br><strong>Cara:</strong> Aduk madu dengan 2 sdm susu hingga larut, tuang sisa susu putih dingin dan es batu, lalu taburi sedikit bubuk kayu manis di atasnya.'
+                        }
+                    ]
+                }
+            }
+        };
+
+        let activeParent = 'appetizer';
+        let activeSub = 'place';
+        let activeSearchQuery = '';
+        let currentModalShareText = '';
+
+        function selectParentCategory(parentKey) {
+            if (activeSearchQuery) {
+                activeSearchQuery = '';
+                document.getElementById('globalSearchInput').value = '';
+                document.getElementById('clearSearchBtn').classList.add('hidden');
+                document.getElementById('searchStatusBanner').classList.add('hidden');
+            }
+
+            activeParent = parentKey;
+            const parentObj = categoryData[parentKey];
+            if (!parentObj) return;
+
+            activeSub = parentObj.subCategories[0].id;
+
+            document.querySelectorAll('.parent-bubble').forEach(btn => {
+                btn.classList.remove('bubble-3d-active-dark');
+            });
+            document.querySelectorAll('[id^="plus-"]').forEach(plus => {
+                plus.textContent = '+';
+                plus.classList.remove('bg-terracotta', 'text-white');
+                plus.classList.add('bg-cream-100/90', 'text-espresso');
+            });
+
+            const selectedBtn = document.getElementById(`parent-${parentKey}`);
+            const selectedPlus = document.getElementById(`plus-${parentKey}`);
+            if (selectedBtn) {
+                selectedBtn.classList.add('bubble-3d-active-dark');
+            }
+            if (selectedPlus) {
+                selectedPlus.textContent = '✓';
+                selectedPlus.classList.remove('bg-cream-100/90', 'text-espresso');
+                selectedPlus.classList.add('bg-terracotta', 'text-white');
+            }
+
+            renderSubBubbles();
+            renderCards();
+        }
+
+        function renderSubBubbles() {
+            const container = document.getElementById('subBubblesContainer');
+            const parentObj = categoryData[activeParent];
+            container.innerHTML = '';
+
+            parentObj.subCategories.forEach((sub, idx) => {
+                const isActive = !activeSearchQuery && (sub.id === activeSub);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.style.animationDelay = `${idx * 60}ms`;
+                btn.onclick = () => {
+                    if (activeSearchQuery) {
+                        activeSearchQuery = '';
+                        document.getElementById('globalSearchInput').value = '';
+                        document.getElementById('clearSearchBtn').classList.add('hidden');
+                        document.getElementById('searchStatusBanner').classList.add('hidden');
+                    }
+                    activeSub = sub.id;
+                    renderSubBubbles();
+                    renderCards();
+                };
+
+                btn.className = `animate-bubble-pop bubble-3d-pill inline-flex items-center gap-2.5 px-5 py-3 rounded-full text-xs sm:text-sm font-semibold cursor-pointer ${
+                    isActive
+                        ? 'bubble-3d-active-terracotta'
+                        : 'text-espresso hover:text-terracotta'
+                }`;
+
+                btn.innerHTML = `
+                    <i data-lucide="${sub.icon}" class="w-4 h-4"></i>
+                    <span>${sub.label}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            lucide.createIcons();
+        }
+
+        function renderCards() {
+            if (activeSearchQuery.trim() !== '') {
+                renderSearchResults(activeSearchQuery);
+                return;
+            }
+
+            const parentObj = categoryData[activeParent];
+            const subObj = parentObj.subCategories.find(s => s.id === activeSub);
+            const items = parentObj.items[activeSub] || [];
+
+            document.getElementById('activeSubBadge').textContent = `${parentObj.title} • ${subObj.label}`;
+            document.getElementById('activeSubTitle').textContent = subObj.desc;
+            document.getElementById('activeSubCount').textContent = `Menampilkan ${items.length} kurasi pilihan`;
+
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = '';
+
+            items.forEach((item, index) => {
+                const card = createCardElement(item, index, subObj.label);
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function createCardElement(item, index, badgeLabel, originBanner = null) {
+            const card = document.createElement('article');
+            card.style.animationDelay = `${Math.min(index * 60, 480)}ms`;
+            card.className = 'animate-fade-up bubble-3d-card group rounded-[26px] overflow-hidden flex flex-col cursor-pointer';
+            card.onclick = () => openDetailModal(item, badgeLabel);
+
+            const originHTML = originBanner
+                ? `<div class="mb-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sage-soft text-sage text-[10px] font-bold uppercase tracking-wider w-fit">
+                    <i data-lucide="folder-open" class="w-3 h-3"></i>
+                    <span>${originBanner}</span>
+                   </div>`
+                : '';
+
+            card.innerHTML = `
+                <div class="relative h-56 overflow-hidden bg-cream-200">
+                    <img 
+                        src="${item.image}" 
+                        alt="${item.title}" 
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/EBE1D1/231F20?text=${encodeURIComponent(item.title)}';"
+                        class="hd-photo w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    >
+                    <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-cream-50/92 backdrop-blur-sm text-[11px] font-semibold text-espresso shadow-sm">
+                        ${item.tag}
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        ${originHTML}
+                        <h4 class="editorial-serif text-2xl font-semibold text-espresso group-hover:text-terracotta transition-colors leading-snug">
+                            ${item.title}
+                        </h4>
+                        <p class="text-sm text-espresso-light mt-2 leading-relaxed line-clamp-3">
+                            ${item.desc}
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-cream-200/80 flex items-center justify-between text-xs font-semibold text-terracotta">
+                        <span>Lihat Detail</span>
+                        <span class="w-7 h-7 rounded-full bg-terracotta-soft flex items-center justify-center group-hover:bg-terracotta group-hover:text-white transition-colors">
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        /* ==================== CROSS-CATEGORY SEARCH ENGINE ==================== */
+        function focusGlobalSearch() {
+            const input = document.getElementById('globalSearchInput');
+            const categoriesSection = document.getElementById('categories');
+            if (categoriesSection) {
+                categoriesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            setTimeout(() => {
+                input.focus();
+            }, 350);
+        }
+
+        function triggerQuickSearch(keyword) {
+            const input = document.getElementById('globalSearchInput');
+            input.value = keyword;
+            handleGlobalSearch(keyword);
+        }
+
+        function handleGlobalSearch(rawQuery) {
+            activeSearchQuery = rawQuery;
+            const trimmed = rawQuery.trim();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const statusBanner = document.getElementById('searchStatusBanner');
+
+            if (trimmed === '') {
+                clearBtn.classList.add('hidden');
+                statusBanner.classList.add('hidden');
+                renderSubBubbles();
+                renderCards();
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            statusBanner.classList.remove('hidden');
+            renderSubBubbles();
+            renderSearchResults(trimmed);
+        }
+
+        function clearGlobalSearch() {
+            activeSearchQuery = '';
+            const input = document.getElementById('globalSearchInput');
+            input.value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            document.getElementById('searchStatusBanner').classList.add('hidden');
+            renderSubBubbles();
+            renderCards();
+        }
+
+        function renderSearchResults(query) {
+            const normalizedQuery = query.toLowerCase().trim();
+            const queryWords = normalizedQuery.split(/\s+/).filter(Boolean);
+            const results = [];
+
+            Object.keys(categoryData).forEach(parentKey => {
+                const parentObj = categoryData[parentKey];
+                parentObj.subCategories.forEach(subObj => {
+                    const items = parentObj.items[subObj.id] || [];
+                    items.forEach(item => {
+                        const searchableBlob = [
+                            item.title,
+                            item.tag,
+                            item.desc,
+                            item.extra,
+                            parentObj.title,
+                            subObj.label,
+                            subObj.desc
+                        ].join(' ').toLowerCase();
+
+                        const isMatch = queryWords.every(word => searchableBlob.includes(word));
+                        if (isMatch) {
+                            results.push({
+                                item,
+                                parentTitle: parentObj.title,
+                                subLabel: subObj.label
+                            });
+                        }
+                    });
+                });
+            });
+
+            document.getElementById('searchStatusText').innerHTML = `Ditemukan <strong>${results.length}</strong> rekomendasi untuk kata kunci <strong>"${escapeHTML(query)}"</strong> di seluruh kategori`;
+            document.getElementById('activeSubBadge').textContent = `Pencarian Lintas Kategori • "${query}"`;
+            document.getElementById('activeSubTitle').textContent = results.length > 0
+                ? `Semua Rekomendasi Terkait "${query}"`
+                : `Belum Ada Hasil untuk "${query}"`;
+            document.getElementById('activeSubCount').textContent = `${results.length} hasil ditemukan`;
+
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = '';
+
+            if (results.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bubble-3d-shell rounded-[28px] p-10 text-center space-y-4">
+                        <div class="w-12 h-12 rounded-full bg-terracotta-soft text-terracotta flex items-center justify-center mx-auto">
+                            <i data-lucide="search-x" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="editorial-serif text-2xl font-semibold text-espresso">Tidak ditemukan rekomendasi yang cocok</h4>
+                        <p class="text-sm text-espresso-light max-w-md mx-auto">
+                            Coba gunakan kata kunci lain seperti <strong>Matcha</strong>, <strong>Blok M</strong>, <strong>Pasta</strong>, <strong>Roti</strong>, atau <strong>Resep</strong>.
+                        </p>
+                        <button type="button" onclick="clearGlobalSearch()" class="bubble-3d-active-terracotta inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold hover:opacity-95 transition-colors cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Kembali ke Kategori</span>
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            results.forEach((res, idx) => {
+                const originLabel = `${res.parentTitle} • ${res.subLabel}`;
+                const card = createCardElement(res.item, idx, res.subLabel, originLabel);
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function openDetailModal(item, categoryLabel) {
+            const modal = document.getElementById('detailModal');
+            document.getElementById('modalImg').src = item.image;
+            document.getElementById('modalImg').alt = item.title;
+            document.getElementById('modalBadge').textContent = categoryLabel;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalMeta').textContent = item.tag;
+            document.getElementById('modalDesc').textContent = item.desc;
+            document.getElementById('modalExtra').innerHTML = item.extra;
+
+            const plainExtra = item.extra.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+            currentModalShareText = `${item.title} (${item.tag}) — ${item.desc} | ${plainExtra}`;
+            document.getElementById('copyModalLabel').textContent = 'Salin Info';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function copyCurrentModalInfo() {
+            if (!currentModalShareText) return;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = currentModalShareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('copyModalLabel').textContent = 'Tersalin!';
+                setTimeout(() => {
+                    document.getElementById('copyModalLabel').textContent = 'Salin Info';
+                }, 1800);
+            } catch (err) {
+                document.getElementById('copyModalLabel').textContent = 'Gagal salin';
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeDetailModal();
+        });
+
+        /* ==================== COMMENTS INTERACTION ==================== */
+        let commentCount = 3;
+        document.getElementById('commentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('visitorName');
+            const tagInput = document.getElementById('visitorTag');
+            const msgInput = document.getElementById('visitorMessage');
+
+            const name = nameInput.value.trim();
+            const tag = tagInput.value;
+            const message = msgInput.value.trim();
+            if (!name || !message) return;
+
+            const initial = name.charAt(0).toUpperCase();
+            const badgeStyle = tag === 'Place Recommendation'
+                ? 'bg-sage-soft text-sage'
+                : tag === 'Signature Recipe'
+                    ? 'bg-terracotta-soft text-terracotta'
+                    : 'bg-cream-100 text-espresso-light';
+
+            const newCard = document.createElement('div');
+            newCard.className = 'animate-bubble-pop bubble-3d-card p-6 rounded-2xl';
+            newCard.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-espresso text-cream-50 font-bold text-xs flex items-center justify-center">${initial}</div>
+                        <div>
+                            <p class="text-sm font-semibold text-espresso">${escapeHTML(name)}</p>
+                            <p class="text-[11px] text-terracotta font-medium">Baru saja ditambahkan</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-medium px-2.5 py-1 rounded-full ${badgeStyle}">${escapeHTML(tag)}</span>
+                </div>
+                <p class="text-sm text-espresso-light leading-relaxed mt-2">
+                    "${escapeHTML(message)}"
+                </p>
+            `;
+
+            const list = document.getElementById('commentsList');
+            list.insertBefore(newCard, list.firstChild);
+
+            commentCount++;
+            document.getElementById('commentCounter').textContent = `${commentCount} Cerita`;
+
+            nameInput.value = '';
+            msgInput.value = '';
+        });
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        /* ==================== KEYBOARD SHORTCUT & MOBILE MENU ==================== */
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                e.preventDefault();
+                focusGlobalSearch();
+            } else if (e.key === 'Escape') {
+                closeDetailModal();
+            }
+        });
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectParentCategory('appetizer');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
